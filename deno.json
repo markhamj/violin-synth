@@ -1,0 +1,8 @@
+{
+  "tasks": {
+    "dev": "deno run --allow-net --allow-read --watch main.ts",
+    "serve": "deno run --allow-net --allow-read main.ts",
+    "check": "deno check main.ts",
+    "format": "deno fmt"
+  }
+}

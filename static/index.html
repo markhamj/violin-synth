@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Violin Synthesis Lab</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #06080c;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script
+      crossorigin
+      src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"
+    ></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"
+    ></script>
+    <script
+      src="https://unpkg.com/@babel/standalone@7.26.9/babel.min.js"
+    ></script>
+    <script>
+      fetch("/app.jsx").then((r) => r.text()).then((code) => {
+        const js = Babel.transform(code, { presets: ["react"] }).code;
+        const fn = new Function(js);
+        fn();
+        const root = ReactDOM.createRoot(
+          document.getElementById("root"),
+        );
+        root.render(React.createElement(window.ViolinSynthLab));
+      });
+    </script>
+  </body>
+</html>
